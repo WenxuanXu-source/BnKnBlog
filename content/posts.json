@@ -1,0 +1,73 @@
+{
+  "site": {
+    "title": "Wenxuan Xu's Blog",
+    "titleZh": "徐文軒的博客",
+    "url": "https://blog.wenxuanxu.uk",
+    "description": "Essays, reading notes, and research in progress in the Chinese humanities.",
+    "descriptionZh": "中國人文學科領域的隨筆、閱讀筆記與持續中的研究。",
+    "author": "Wenxuan Xu",
+    "authorZh": "徐文軒",
+    "email": "bunkenjo@gmail.com",
+    "github": "https://github.com/WenxuanXu-source",
+    "mainSite": "https://www.wenxuanxu.uk"
+  },
+  "collections": [
+    {
+      "slug": "research-notes",
+      "title": "Research Notes",
+      "titleZh": "研究筆記",
+      "description": "Working notes on method, sources, and the digital humanities.",
+      "descriptionZh": "關於方法、史料與數位人文的工作筆記。"
+    },
+    {
+      "slug": "reading-notes",
+      "title": "Reading Notes",
+      "titleZh": "閱讀筆記",
+      "description": "Notes written alongside reading, from single passages to whole books.",
+      "descriptionZh": "伴隨閱讀而寫下的筆記，從單篇段落到整部著作。"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "2025-in-review",
+      "path": "blog/2025-in-review/",
+      "title": "【雜談】二〇二五年，總結與展望",
+      "titleEn": "2025 in Review: Reflections and Prospects",
+      "excerpt": "與往年不同，去年年末，我沒有給自己設定具體的目標，而是希望自己能夠藉助來之不易的空閒時間，多嘗試新事物，並突破自己的閾限。",
+      "excerptEn": "Unlike previous years, I began 2025 without a fixed list of goals, hoping instead to use rare stretches of free time to try new things and move beyond old limits.",
+      "date": "2026-01-01",
+      "updated": "2026-11-28",
+      "language": "zh-Hant",
+      "readingMinutes": 19,
+      "collection": "",
+      "tags": [
+        { "slug": "musings", "label": "Musings", "labelZh": "雜談" },
+        { "slug": "annual-summaries", "label": "Annual Summaries", "labelZh": "年度總結" }
+      ],
+      "cover": "images/2026-cover.jpg",
+      "coverAlt": "A quiet evening landscape accompanying the annual reflection.",
+      "file": "2025-in-review.html"
+    },
+    {
+      "slug": "han-shu-chapter-95",
+      "path": "blog/han-shu-chapter-95/",
+      "title": "《漢書》卷九五〈西南夷兩粵朝鮮傳〉研讀：文字整理稿",
+      "titleEn": "Reading the Book of Han, Chapter 95: A Transcribed Seminar Text",
+      "excerpt": "西北大學《漢書》研讀班《漢書》卷九五〈西南夷兩粵朝鮮傳〉六期領讀的完整文字整理稿。",
+      "excerptEn": "A complete transcription of six seminars on Chapter 95 of the Book of Han, prepared for the Northwest University reading group.",
+      "date": "2025-07-04",
+      "updated": "2026-11-28",
+      "language": "zh-Hant",
+      "readingMinutes": 780,
+      "collection": "research-notes",
+      "tags": [
+        { "slug": "qin-han-history", "label": "Qin–Han History", "labelZh": "秦漢史" },
+        { "slug": "historical-geography", "label": "Historical Geography", "labelZh": "歷史地理" },
+        { "slug": "east-asian-history", "label": "East Asian History", "labelZh": "東亞史" }
+      ],
+      "cover": "images/han-shu/fig-001.webp",
+      "coverAlt": "American Progress, used in the seminar's discussion of imperial worldviews.",
+      "file": "han-shu-chapter-95.html"
+    }
+  ]
+}
