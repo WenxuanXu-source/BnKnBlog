@@ -29,6 +29,27 @@
   ],
   "posts": [
     {
+      "slug": "old-babylonian-akkadian-grammar",
+      "path": "blog/old-babylonian-akkadian-grammar/",
+      "title": "舊巴比倫阿卡德文文法",
+      "titleEn": "Old Babylonian Akkadian Grammar",
+      "excerpt": "一部關於舊巴比倫時期阿卡德文的系統整理，涵蓋楔文正字法、語音、名詞、動詞與基礎句法，附二十二張變格與變位表。",
+      "excerptEn": "A systematic survey of Old Babylonian Akkadian — cuneiform orthography, phonology, the noun system, the verb with its stems and suffixes, and basic syntax — with twenty-two declension and conjugation tables.",
+      "date": "2026-12-20",
+      "updated": "2026-12-20",
+      "language": "zh-Hant",
+      "readingMinutes": 52,
+      "collection": "research-notes",
+      "tags": [
+        { "slug": "akkadian", "label": "Akkadian", "labelZh": "阿卡德語" },
+        { "slug": "semitic-languages", "label": "Semitic Languages", "labelZh": "閃米特語" },
+        { "slug": "ancient-near-east", "label": "Ancient Near East", "labelZh": "古代近東" }
+      ],
+      "cover": "images/old-babylonian-akkadian-grammar/cover.webp",
+      "coverAlt": "An Old Babylonian clay tablet covered in cuneiform wedges, with a reed stylus resting beside it.",
+      "file": "old-babylonian-akkadian-grammar.html"
+    },
+    {
       "slug": "2025-in-review",
       "path": "blog/2025-in-review/",
       "title": "【雜談】二〇二五年，總結與展望",

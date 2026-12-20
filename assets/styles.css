@@ -1400,10 +1400,11 @@ html[lang="zh-Hant"] .article-english-title {
   border: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
+  overflow-wrap: normal;
 }
 
 .prose th {
-  background: var(--surface);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
   color: var(--text-strong);
   font-weight: 600;
 }
@@ -1437,6 +1438,40 @@ html[lang="zh-Hant"] .article-english-title {
   padding: 0 2px;
   background: color-mix(in srgb, var(--accent) 35%, transparent);
   color: var(--text-strong);
+}
+
+.prose sub,
+.prose sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+.prose th[scope="row"] {
+  white-space: nowrap;
+}
+
+.prose .example-source {
+  margin: 0 0 0.4em;
+  color: var(--text-strong);
+}
+
+.prose .example-gloss {
+  margin: 0 0 1.8em;
+  padding: 0.6em 0.95em;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.8em;
+  line-height: 1.75;
+}
+
+.prose .colophon {
+  margin-top: 3em;
+  color: var(--faint);
+  font-size: 0.86em;
+  letter-spacing: 0.04em;
+  text-align: right;
 }
 
 .search-flash {
