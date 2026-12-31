@@ -29,6 +29,29 @@
   ],
   "posts": [
     {
+      "slug": "2026-in-review",
+      "path": "blog/2026-in-review/",
+      "title": "【雜談】二〇二六年，總結與展望",
+      "titleEn": "2026 in Review: Reflections and Prospects",
+      "excerpt": "在高歌猛進的同時，我也希望自己能冷靜一點，時時反思，並且不忽略那些缺乏「吸引力」、卻又真正重要的事物。我絕不能走上傲慢與偏見之路。",
+      "excerptEn": "Even as I press ahead with all my energy, I hope to remain clear-headed, to reflect constantly, and never to overlook those things that may lack immediate appeal but are nonetheless truly important. I must never allow myself to fall into the path of pride and prejudice.",
+      "date": "2026-12-31",
+      "updated": "2026-12-31",
+      "language": "zh-Hant",
+      "readingMinutes": 25,
+      "collection": "",
+      "tags": [
+        {
+          "slug": "annualsummary",
+          "label": "Annual Review",
+          "labelZh": "年終總結"
+        }
+      ],
+      "cover": "images/2026-cover.jpg",
+      "coverAlt": "",
+      "file": "2026-in-review.html"
+    },
+    {
       "slug": "old-babylonian-akkadian-grammar",
       "path": "blog/old-babylonian-akkadian-grammar/",
       "title": "舊巴比倫阿卡德文文法",
@@ -41,9 +64,21 @@
       "readingMinutes": 52,
       "collection": "research-notes",
       "tags": [
-        { "slug": "akkadian", "label": "Akkadian", "labelZh": "阿卡德語" },
-        { "slug": "semitic-languages", "label": "Semitic Languages", "labelZh": "閃米特語" },
-        { "slug": "ancient-near-east", "label": "Ancient Near East", "labelZh": "古代近東" }
+        {
+          "slug": "akkadian",
+          "label": "Akkadian",
+          "labelZh": "阿卡德語"
+        },
+        {
+          "slug": "semitic-languages",
+          "label": "Semitic Languages",
+          "labelZh": "閃米特語"
+        },
+        {
+          "slug": "ancient-near-east",
+          "label": "Ancient Near East",
+          "labelZh": "古代近東"
+        }
       ],
       "cover": "images/old-babylonian-akkadian-grammar/cover.webp",
       "coverAlt": "An Old Babylonian clay tablet covered in cuneiform wedges, with a reed stylus resting beside it.",
@@ -62,8 +97,16 @@
       "readingMinutes": 19,
       "collection": "",
       "tags": [
-        { "slug": "musings", "label": "Musings", "labelZh": "雜談" },
-        { "slug": "annual-summaries", "label": "Annual Summaries", "labelZh": "年度總結" }
+        {
+          "slug": "musings",
+          "label": "Musings",
+          "labelZh": "雜談"
+        },
+        {
+          "slug": "annual-summaries",
+          "label": "Annual Summaries",
+          "labelZh": "年度總結"
+        }
       ],
       "cover": "images/2026-cover.jpg",
       "coverAlt": "A quiet evening landscape accompanying the annual reflection.",
@@ -82,9 +125,21 @@
       "readingMinutes": 780,
       "collection": "research-notes",
       "tags": [
-        { "slug": "qin-han-history", "label": "Qin–Han History", "labelZh": "秦漢史" },
-        { "slug": "historical-geography", "label": "Historical Geography", "labelZh": "歷史地理" },
-        { "slug": "east-asian-history", "label": "East Asian History", "labelZh": "東亞史" }
+        {
+          "slug": "qin-han-history",
+          "label": "Qin–Han History",
+          "labelZh": "秦漢史"
+        },
+        {
+          "slug": "historical-geography",
+          "label": "Historical Geography",
+          "labelZh": "歷史地理"
+        },
+        {
+          "slug": "east-asian-history",
+          "label": "East Asian History",
+          "labelZh": "東亞史"
+        }
       ],
       "cover": "images/han-shu/fig-001.webp",
       "coverAlt": "American Progress, used in the seminar's discussion of imperial worldviews.",
