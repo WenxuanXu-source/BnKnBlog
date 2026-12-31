@@ -61,6 +61,19 @@
       searchResult: 'result',
       articleMatches: 'matches in this essay',
       articleNoMatches: 'No matching passages.',
+      sharePoster: 'Share poster',
+      posterDialogEyebrow: 'ESSAY POSTER',
+      posterDialogTitle: 'Share this essay',
+      posterDialogText: 'Download a portrait poster or share it directly. The QR code opens this essay.',
+      posterPreviewAlt: 'Poster preview for',
+      closePoster: 'Close poster',
+      downloadPoster: 'Download PNG',
+      shareImage: 'Share image',
+      posterPreparing: 'Preparing your poster…',
+      posterReady: 'Your poster is ready to save or share.',
+      posterError: 'The poster could not be created. Please try again.',
+      posterDownloaded: 'Poster downloaded.',
+      posterShared: 'Poster shared.',
       languageEnglish: 'English',
       languageChinese: '繁體中文'
     },
@@ -125,6 +138,19 @@
       searchResult: '項結果',
       articleMatches: '處相符段落',
       articleNoMatches: '沒有相符的段落。',
+      sharePoster: '分享海報',
+      posterDialogEyebrow: '文章海報',
+      posterDialogTitle: '分享這篇文章',
+      posterDialogText: '下載直式海報，或直接分享給朋友。掃描二維碼即可打開本文。',
+      posterPreviewAlt: '文章海報預覽：',
+      closePoster: '關閉海報',
+      downloadPoster: '下載 PNG',
+      shareImage: '分享圖片',
+      posterPreparing: '正在製作海報……',
+      posterReady: '海報已產生，可下載或分享下方圖片。',
+      posterError: '海報製作失敗，請再試一次。',
+      posterDownloaded: '海報已下載。',
+      posterShared: '海報已分享。',
       languageEnglish: 'English',
       languageChinese: '繁體中文'
     }
@@ -210,6 +236,7 @@
     }
     renderGlobalSearch(document.querySelector('#global-search-input')?.value || '');
     renderArticleSearch(document.querySelector('#article-search-input')?.value || '');
+    if (document.querySelector('#poster-dialog')?.open) generatePoster();
   }
 
   function initTheme() {
@@ -536,6 +563,260 @@
     });
   }
 
+  const posterState = { blob: null, previewUrl: '', request: 0 };
+
+  function getPosterData() {
+    const article = document.querySelector('.article-page');
+    const data = article?.dataset || {};
+    return {
+      slug: data.posterSlug || 'essay',
+      title: language === 'zh' ? data.posterTitle : data.posterTitleEn,
+      excerpt: language === 'zh' ? data.posterExcerpt : data.posterExcerptEn,
+      date: data.posterDate || '',
+      minutes: Number(data.posterMinutes || 0),
+      cover: data.posterCover || '',
+      url: data.posterUrl || window.location.href
+    };
+  }
+
+  function loadPosterImage(src) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error('Cover image could not be loaded'));
+      image.src = src;
+    });
+  }
+
+  function wrapPosterText(context, text, maxWidth) {
+    const tokens = language === 'zh' ? Array.from(String(text || '').replace(/\s+/g, '')) : String(text || '').trim().split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = '';
+    tokens.forEach((token) => {
+      const separator = language === 'zh' || !line ? '' : ' ';
+      const candidate = `${line}${separator}${token}`;
+      if (line && context.measureText(candidate).width > maxWidth) {
+        lines.push(line);
+        line = token;
+      } else {
+        line = candidate;
+      }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function getPosterLines(context, text, maxWidth, maxLines) {
+    const lines = wrapPosterText(context, text, maxWidth);
+    const visible = lines.slice(0, maxLines);
+    if (lines.length > maxLines) {
+      let last = `${visible[maxLines - 1]}…`;
+      while (last.length > 1 && context.measureText(last).width > maxWidth) last = `${last.slice(0, -2)}…`;
+      visible[maxLines - 1] = last;
+    }
+    return visible;
+  }
+
+  function drawPosterText(context, text, x, y, maxWidth, maxLines, lineHeight) {
+    const visible = getPosterLines(context, text, maxWidth, maxLines);
+    visible.forEach((line, index) => context.fillText(line, x, y + index * lineHeight));
+    return visible.length;
+  }
+
+  function drawPosterQr(context, url, x, y, size) {
+    if (typeof window.qrcode !== 'function') throw new Error('QR generator is unavailable');
+    const qr = window.qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    const quietZone = 4;
+    const modules = qr.getModuleCount();
+    const cell = size / (modules + quietZone * 2);
+    context.fillStyle = '#ffffff';
+    context.fillRect(x - 16, y - 16, size + 32, size + 32);
+    context.fillStyle = '#11110f';
+    for (let row = 0; row < modules; row += 1) {
+      for (let column = 0; column < modules; column += 1) {
+        if (!qr.isDark(row, column)) continue;
+        const left = x + (column + quietZone) * cell;
+        const top = y + (row + quietZone) * cell;
+        context.fillRect(left, top, Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+  }
+
+  async function renderPoster(data) {
+    const cover = await loadPosterImage(data.cover);
+    await (document.fonts?.ready || Promise.resolve());
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1440;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas is unavailable');
+
+    const serif = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif';
+    const serifCjk = '"Iowan Old Style", "Songti TC", "Noto Serif TC", PMingLiU, "Source Han Serif TC", Georgia, serif';
+    const titleFont = `500 52px ${language === 'zh' ? serifCjk : serif}`;
+    const excerptFont = `24px ${language === 'zh' ? serifCjk : serif}`;
+    const titleY = 724;
+    const titleLineHeight = 62;
+    const excerptLineHeight = 38;
+    context.font = titleFont;
+    const titleLineCount = getPosterLines(context, data.title, 952, 3).length;
+    const excerptY = titleY + titleLineCount * titleLineHeight + 22;
+    context.font = excerptFont;
+    const excerptLineCount = getPosterLines(context, data.excerpt, 952, 3).length;
+    const footerY = excerptY + (excerptLineCount - 1) * excerptLineHeight + 44;
+    const qrY = footerY + 42;
+    canvas.height = qrY + 200;
+
+    context.fillStyle = '#f4f1eb';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    const coverHeight = 600;
+    const scale = Math.max(canvas.width / cover.width, coverHeight / cover.height);
+    const sourceWidth = canvas.width / scale;
+    const sourceHeight = coverHeight / scale;
+    context.drawImage(
+      cover,
+      (cover.width - sourceWidth) / 2,
+      (cover.height - sourceHeight) / 2,
+      sourceWidth,
+      sourceHeight,
+      0,
+      0,
+      canvas.width,
+      coverHeight
+    );
+    context.fillStyle = '#806e4d';
+    context.fillRect(0, coverHeight, canvas.width, 4);
+
+    context.fillStyle = '#806e4d';
+    context.fillRect(64, 646, 9, 9);
+    context.fillStyle = '#68635c';
+    context.font = `600 20px ${serif}`;
+    context.fillText("WENXUAN XU'S BLOG", 88, 656);
+    context.textAlign = 'right';
+    context.font = `20px ${language === 'zh' ? serifCjk : serif}`;
+    context.fillText(language === 'zh' ? '文章 · 繁體中文' : 'ESSAY · TRADITIONAL CHINESE', 1016, 656);
+    context.textAlign = 'left';
+
+    context.fillStyle = '#11110f';
+    context.font = titleFont;
+    drawPosterText(context, data.title, 64, titleY, 952, 3, titleLineHeight);
+
+    context.fillStyle = '#68635c';
+    context.font = excerptFont;
+    drawPosterText(context, data.excerpt, 64, excerptY, 952, 3, excerptLineHeight);
+
+    context.strokeStyle = 'rgba(40, 38, 34, 0.18)';
+    context.lineWidth = 1;
+    context.beginPath();
+    context.moveTo(64, footerY + 0.5);
+    context.lineTo(1016, footerY + 0.5);
+    context.stroke();
+
+    drawPosterQr(context, data.url, 64, qrY, 160);
+    context.fillStyle = '#806e4d';
+    context.font = `600 21px ${language === 'zh' ? serifCjk : serif}`;
+    context.fillText(language === 'zh' ? '掃碼閱讀全文' : 'SCAN TO READ THE ESSAY', 264, qrY + 20);
+    context.fillStyle = '#11110f';
+    context.font = `30px ${serif}`;
+    context.fillText('blog.wenxuanxu.uk', 264, qrY + 68);
+    context.fillStyle = '#68635c';
+    context.font = `21px ${language === 'zh' ? serifCjk : serif}`;
+    context.fillText(formatDate(data.date), 264, qrY + 112);
+    context.fillText(formatReading(data.minutes), 264, qrY + 148);
+
+    return new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => blob ? resolve({ blob, width: canvas.width, height: canvas.height }) : reject(new Error('Poster encoding failed')), 'image/png');
+    });
+  }
+
+  async function generatePoster() {
+    const dialog = document.querySelector('#poster-dialog');
+    if (!dialog) return;
+    const request = ++posterState.request;
+    const preview = document.querySelector('#poster-preview');
+    const placeholder = document.querySelector('#poster-preview-placeholder');
+    const status = document.querySelector('#poster-status');
+    const download = document.querySelector('[data-download-poster]');
+    const nativeShare = document.querySelector('[data-native-share]');
+    posterState.blob = null;
+    download.disabled = true;
+    nativeShare.hidden = true;
+    preview.hidden = true;
+    placeholder.hidden = false;
+    placeholder.textContent = t('posterPreparing');
+    status.textContent = '';
+
+    try {
+      const data = getPosterData();
+      const poster = await renderPoster(data);
+      const blob = poster.blob;
+      if (request !== posterState.request) return;
+      posterState.blob = blob;
+      if (posterState.previewUrl) URL.revokeObjectURL(posterState.previewUrl);
+      posterState.previewUrl = URL.createObjectURL(blob);
+      preview.src = posterState.previewUrl;
+      preview.alt = `${t('posterPreviewAlt')} ${data.title}`;
+      preview.hidden = false;
+      placeholder.hidden = true;
+      download.disabled = false;
+      status.textContent = t('posterReady');
+      document.querySelector('.poster-spec').textContent = `${poster.width} × ${poster.height} · PNG · QR`;
+      if (navigator.share && navigator.canShare) {
+        const file = new File([blob], `${data.slug}-${language}-poster.png`, { type: 'image/png' });
+        nativeShare.hidden = !navigator.canShare({ files: [file] });
+      }
+    } catch (error) {
+      if (request !== posterState.request) return;
+      placeholder.textContent = t('posterError');
+      status.textContent = t('posterError');
+    }
+  }
+
+  function downloadPoster() {
+    if (!posterState.blob) return;
+    const data = getPosterData();
+    const link = document.createElement('a');
+    link.href = posterState.previewUrl;
+    link.download = `${data.slug}-${language}-poster.png`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    document.querySelector('#poster-status').textContent = t('posterDownloaded');
+  }
+
+  async function sharePoster() {
+    if (!posterState.blob) return;
+    const data = getPosterData();
+    const file = new File([posterState.blob], `${data.slug}-${language}-poster.png`, { type: 'image/png' });
+    try {
+      await navigator.share({ files: [file], title: data.title, text: data.title });
+      document.querySelector('#poster-status').textContent = t('posterShared');
+    } catch (error) {
+      if (error.name !== 'AbortError') document.querySelector('#poster-status').textContent = t('posterError');
+    }
+  }
+
+  function initPosterShare() {
+    if (page !== 'article') return;
+    const dialog = document.querySelector('#poster-dialog');
+    if (!dialog) return;
+    document.querySelector('[data-share-poster]')?.addEventListener('click', () => {
+      if (!dialog.open) dialog.showModal();
+      generatePoster();
+    });
+    document.querySelector('[data-close-poster]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    document.querySelector('[data-download-poster]')?.addEventListener('click', downloadPoster);
+    document.querySelector('[data-native-share]')?.addEventListener('click', sharePoster);
+    window.addEventListener('pagehide', () => {
+      if (posterState.previewUrl) URL.revokeObjectURL(posterState.previewUrl);
+    }, { once: true });
+  }
+
   function initArticleTools() {
     if (page !== 'article') return;
     const input = document.querySelector('#article-search-input');
@@ -602,5 +883,6 @@
   initFilters();
   initSearch();
   initToc();
+  initPosterShare();
   initArticleTools();
 })();

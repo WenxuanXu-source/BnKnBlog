@@ -83,12 +83,20 @@
 </header>
 
   <main id="main">
-    <article class="article-page">
+    <article class="article-page"
+  data-poster-slug="2025-in-review"
+  data-poster-title="【雜談】二〇二五年，總結與展望"
+  data-poster-title-en="2025 in Review: Reflections and Prospects"
+  data-poster-excerpt="與往年不同，去年年末，我沒有給自己設定具體的目標，而是希望自己能夠藉助來之不易的空閒時間，多嘗試新事物，並突破自己的閾限。"
+  data-poster-excerpt-en="Unlike previous years, I began 2025 without a fixed list of goals, hoping instead to use rare stretches of free time to try new things and move beyond old limits."
+  data-poster-date="2026-01-01"
+  data-poster-minutes="19"
+  data-poster-cover="../../images/2026-cover.jpg"
+  data-poster-url="https://blog.wenxuanxu.uk/blog/2025-in-review/">
   <header class="article-header">
     <div class="article-header-inner">
       <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria="breadcrumb">
         <a href="../../index.html" data-i18n="blog">Blog</a><span>/</span>
-        
       </nav>
       <div class="article-kicker"><span class="language-badge" title="Traditional Chinese">繁</span><span data-i18n="essay">Essay</span></div>
       <h1 data-title-zh="【雜談】二〇二五年，總結與展望">【雜談】二〇二五年，總結與展望</h1>
@@ -99,6 +107,10 @@
         <span class="article-reading" data-minutes="19">19 min read</span>
         <span>繁體中文</span>
       </div>
+      <button class="button button-secondary poster-share-button" type="button" data-share-poster>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>
+        <span data-i18n="sharePoster">Share poster</span>
+      </button>
     </div>
   </header>
   <figure class="article-cover">
@@ -170,6 +182,32 @@
     </aside>
   </div>
 </article>
+<dialog class="poster-dialog" id="poster-dialog" aria-labelledby="poster-dialog-title">
+  <div class="poster-dialog-heading">
+    <div>
+      <p class="eyebrow" data-i18n="posterDialogEyebrow">ESSAY POSTER</p>
+      <h2 id="poster-dialog-title" data-i18n="posterDialogTitle">Share this essay</h2>
+    </div>
+    <button class="icon-button" type="button" data-close-poster aria-label="Close poster" data-i18n-aria="closePoster">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+    </button>
+  </div>
+  <div class="poster-dialog-layout">
+    <div class="poster-preview-frame">
+      <img id="poster-preview" alt="" hidden>
+      <p class="poster-preview-placeholder" id="poster-preview-placeholder" data-i18n="posterPreparing">Preparing your poster…</p>
+    </div>
+    <div class="poster-dialog-controls">
+      <p class="poster-dialog-description" data-i18n="posterDialogText">Download a portrait poster or share it directly. The QR code opens this essay.</p>
+      <div class="poster-dialog-actions">
+        <button class="button button-primary" type="button" data-download-poster disabled><span data-i18n="downloadPoster">Download PNG</span><span aria-hidden="true">↓</span></button>
+        <button class="button button-secondary" type="button" data-native-share hidden><span data-i18n="shareImage">Share image</span><span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="poster-status" id="poster-status" role="status" aria-live="polite"></p>
+      <p class="poster-spec">1080 px · PNG · QR</p>
+    </div>
+  </div>
+</dialog>
 
   </main>
   <footer class="site-footer">
@@ -214,6 +252,6 @@
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <script src="../../assets/search-index.js"></script>
   <script src="../../assets/app.js" defer></script>
-  
+  <script src="../../assets/vendor/qrcode.min.js" defer></script>
 </body>
 </html>

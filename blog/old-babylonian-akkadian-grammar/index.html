@@ -83,7 +83,16 @@
 </header>
 
   <main id="main">
-    <article class="article-page">
+    <article class="article-page"
+  data-poster-slug="old-babylonian-akkadian-grammar"
+  data-poster-title="舊巴比倫阿卡德文文法"
+  data-poster-title-en="Old Babylonian Akkadian Grammar"
+  data-poster-excerpt="一部關於舊巴比倫時期阿卡德文的系統整理，涵蓋楔文正字法、語音、名詞、動詞與基礎句法，附二十二張變格與變位表。"
+  data-poster-excerpt-en="A systematic survey of Old Babylonian Akkadian — cuneiform orthography, phonology, the noun system, the verb with its stems and suffixes, and basic syntax — with twenty-two declension and conjugation tables."
+  data-poster-date="2026-12-20"
+  data-poster-minutes="52"
+  data-poster-cover="../../images/old-babylonian-akkadian-grammar/cover.webp"
+  data-poster-url="https://blog.wenxuanxu.uk/blog/old-babylonian-akkadian-grammar/">
   <header class="article-header">
     <div class="article-header-inner">
       <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria="breadcrumb">
@@ -99,6 +108,10 @@
         <span class="article-reading" data-minutes="52">52 min read</span>
         <span>繁體中文</span>
       </div>
+      <button class="button button-secondary poster-share-button" type="button" data-share-poster>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>
+        <span data-i18n="sharePoster">Share poster</span>
+      </button>
     </div>
   </header>
   <figure class="article-cover">
@@ -651,7 +664,7 @@
         <pre id="citation-text">Xu, Wenxuan. &quot;Old Babylonian Akkadian Grammar.&quot; Wenxuan Xu&#39;s Blog, 20 Dec 2026. https://blog.wenxuanxu.uk/blog/old-babylonian-akkadian-grammar/</pre>
         <button class="button button-secondary" type="button" data-copy-citation data-i18n="copyCitation">Copy citation</button>
       </details>
-      <nav class="post-navigation" aria-label="Essay navigation" data-i18n-aria="postNavigation"><span></span><a class="post-nav-link post-nav-next" href="../../blog/2025-in-review/"><span data-i18n="olderEssay">Older essay →</span><strong data-title-en="2025 in Review: Reflections and Prospects" data-title-zh="【雜談】二〇二五年，總結與展望">2025 in Review: Reflections and Prospects</strong></a></nav>
+      <nav class="post-navigation" aria-label="Essay navigation" data-i18n-aria="postNavigation"><a class="post-nav-link" href="../../blog/2026-in-review/"><span data-i18n="newerEssay">← Newer essay</span><strong data-title-en="2026 in Review: Reflections and Prospects" data-title-zh="【雜談】二〇二六年，總結與展望">2026 in Review: Reflections and Prospects</strong></a><a class="post-nav-link post-nav-next" href="../../blog/2025-in-review/"><span data-i18n="olderEssay">Older essay →</span><strong data-title-en="2025 in Review: Reflections and Prospects" data-title-zh="【雜談】二〇二五年，總結與展望">2025 in Review: Reflections and Prospects</strong></a></nav>
       <a class="back-to-blog" href="../../index.html"><span data-i18n="allEssays">← All essays</span></a>
     </div>
     <aside class="article-sidebar">
@@ -679,6 +692,32 @@
     </aside>
   </div>
 </article>
+<dialog class="poster-dialog" id="poster-dialog" aria-labelledby="poster-dialog-title">
+  <div class="poster-dialog-heading">
+    <div>
+      <p class="eyebrow" data-i18n="posterDialogEyebrow">ESSAY POSTER</p>
+      <h2 id="poster-dialog-title" data-i18n="posterDialogTitle">Share this essay</h2>
+    </div>
+    <button class="icon-button" type="button" data-close-poster aria-label="Close poster" data-i18n-aria="closePoster">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+    </button>
+  </div>
+  <div class="poster-dialog-layout">
+    <div class="poster-preview-frame">
+      <img id="poster-preview" alt="" hidden>
+      <p class="poster-preview-placeholder" id="poster-preview-placeholder" data-i18n="posterPreparing">Preparing your poster…</p>
+    </div>
+    <div class="poster-dialog-controls">
+      <p class="poster-dialog-description" data-i18n="posterDialogText">Download a portrait poster or share it directly. The QR code opens this essay.</p>
+      <div class="poster-dialog-actions">
+        <button class="button button-primary" type="button" data-download-poster disabled><span data-i18n="downloadPoster">Download PNG</span><span aria-hidden="true">↓</span></button>
+        <button class="button button-secondary" type="button" data-native-share hidden><span data-i18n="shareImage">Share image</span><span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="poster-status" id="poster-status" role="status" aria-live="polite"></p>
+      <p class="poster-spec">1080 px · PNG · QR</p>
+    </div>
+  </div>
+</dialog>
 
   </main>
   <footer class="site-footer">
@@ -723,6 +762,6 @@
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <script src="../../assets/search-index.js"></script>
   <script src="../../assets/app.js" defer></script>
-  
+  <script src="../../assets/vendor/qrcode.min.js" defer></script>
 </body>
 </html>

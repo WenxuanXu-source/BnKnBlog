@@ -298,8 +298,7 @@ sub render_index {
     <time class="post-date" datetime="$post->{date}" data-date="$post->{date}">@{[format_date($post->{date}, 0)]}</time>
     <div class="post-card-body">
       <div class="post-card-kicker">
-        <span class="language-badge" title="Traditional Chinese">繁</span>
-        $collection_label
+        <span class="language-badge" title="Traditional Chinese">繁</span>@{[$collection_label ? "\n        $collection_label" : '']}
       </div>
       <h3 class="post-title" data-title-en="@{[h($post->{titleEn})]}" data-title-zh="@{[h($post->{title})]}">$post->{titleEn}</h3>
       <p class="post-excerpt" data-excerpt-en="@{[h($post->{excerptEn})]}" data-excerpt-zh="@{[h($post->{excerpt})]}">$post->{excerptEn}</p>
@@ -484,17 +483,27 @@ sub render_article {
 
     my $citation = 'Xu, Wenxuan. "' . $post->{titleEn} . '." Wenxuan Xu\'s Blog, ' . format_date($post->{date}, 0) . '. ' . $site->{url} . '/' . $post->{path};
     my $cover = $root . $post->{cover};
+    my $cover_width = $post->{coverWidth} || 1600;
+    my $cover_height = $post->{coverHeight} || 1000;
     my $reading = format_reading($post->{readingMinutes}, 0);
     my $published = format_date($post->{date}, 0);
     my $updated = format_date($post->{updated}, 0);
 
     my $content = <<"HTML";
-<article class="article-page">
+<article class="article-page"
+  data-poster-slug="$post->{slug}"
+  data-poster-title="@{[h($post->{title})]}"
+  data-poster-title-en="@{[h($post->{titleEn})]}"
+  data-poster-excerpt="@{[h($post->{excerpt})]}"
+  data-poster-excerpt-en="@{[h($post->{excerptEn})]}"
+  data-poster-date="$post->{date}"
+  data-poster-minutes="$post->{readingMinutes}"
+  data-poster-cover="$cover"
+  data-poster-url="$site->{url}/$post->{path}">
   <header class="article-header">
     <div class="article-header-inner">
       <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria="breadcrumb">
-        <a href="${root}index.html" data-i18n="blog">Blog</a><span>/</span>
-        $collection_html
+        <a href="${root}index.html" data-i18n="blog">Blog</a><span>/</span>@{[$collection_html ? "\n        $collection_html" : '']}
       </nav>
       <div class="article-kicker"><span class="language-badge" title="Traditional Chinese">繁</span><span data-i18n="essay">Essay</span></div>
       <h1 data-title-zh="@{[h($post->{title})]}">$post->{title}</h1>
@@ -505,10 +514,14 @@ sub render_article {
         <span class="article-reading" data-minutes="$post->{readingMinutes}">$reading</span>
         <span>繁體中文</span>
       </div>
+      <button class="button button-secondary poster-share-button" type="button" data-share-poster>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>
+        <span data-i18n="sharePoster">Share poster</span>
+      </button>
     </div>
   </header>
   <figure class="article-cover">
-    <img src="$cover" alt="@{[h($post->{coverAlt})]}" width="1600" height="1000" decoding="async">
+    <img src="$cover" alt="@{[h($post->{coverAlt})]}" width="$cover_width" height="$cover_height" decoding="async">
   </figure>
   <div class="article-layout">
     <div class="article-main">
@@ -552,6 +565,32 @@ sub render_article {
     </aside>
   </div>
 </article>
+<dialog class="poster-dialog" id="poster-dialog" aria-labelledby="poster-dialog-title">
+  <div class="poster-dialog-heading">
+    <div>
+      <p class="eyebrow" data-i18n="posterDialogEyebrow">ESSAY POSTER</p>
+      <h2 id="poster-dialog-title" data-i18n="posterDialogTitle">Share this essay</h2>
+    </div>
+    <button class="icon-button" type="button" data-close-poster aria-label="Close poster" data-i18n-aria="closePoster">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+    </button>
+  </div>
+  <div class="poster-dialog-layout">
+    <div class="poster-preview-frame">
+      <img id="poster-preview" alt="" hidden>
+      <p class="poster-preview-placeholder" id="poster-preview-placeholder" data-i18n="posterPreparing">Preparing your poster…</p>
+    </div>
+    <div class="poster-dialog-controls">
+      <p class="poster-dialog-description" data-i18n="posterDialogText">Download a portrait poster or share it directly. The QR code opens this essay.</p>
+      <div class="poster-dialog-actions">
+        <button class="button button-primary" type="button" data-download-poster disabled><span data-i18n="downloadPoster">Download PNG</span><span aria-hidden="true">↓</span></button>
+        <button class="button button-secondary" type="button" data-native-share hidden><span data-i18n="shareImage">Share image</span><span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="poster-status" id="poster-status" role="status" aria-live="polite"></p>
+      <p class="poster-spec">1080 px · PNG · QR</p>
+    </div>
+  </div>
+</dialog>
 HTML
 
     my $canonical = $site->{url} . '/' . $post->{path};
@@ -592,6 +631,7 @@ HTML
         footer => render_footer($root, $site),
         search_dialog => render_search_dialog(),
         content => $content,
+        scripts => '<script src="' . $root . 'assets/vendor/qrcode.min.js" defer></script>',
     );
 }
 

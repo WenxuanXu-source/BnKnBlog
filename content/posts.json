@@ -47,8 +47,10 @@
           "labelZh": "年終總結"
         }
       ],
-      "cover": "images/2026-cover.jpg",
-      "coverAlt": "",
+      "cover": "images/2026-in-review-cover.jpg",
+      "coverAlt": "Silhouettes of people and birds along a shimmering waterfront, with city buildings beyond.",
+      "coverWidth": 2880,
+      "coverHeight": 1920,
       "file": "2026-in-review.html"
     },
     {
